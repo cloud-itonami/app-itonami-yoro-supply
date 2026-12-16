@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace trackManufacture {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    batchCode: {
+      displayName: 'BatchCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     createdAt: {
@@ -34,6 +40,12 @@ export namespace trackManufacture {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,14 +65,20 @@ export namespace trackManufacture {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     progressPercent: {
       displayName: 'ProgressPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    shipmentId: {
-      displayName: 'ShipmentId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,16 +104,20 @@ export namespace trackManufacture {
   };
 
   /**
-   * Updates the progress percentage and status of a manufacture batch during production.
+   * Updates manufacturing progress percentage and quality inspection status for a batch.
    */
   export interface Params {
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly batchCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -103,9 +125,11 @@ export namespace trackManufacture {
 
     readonly isQualityPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly progressPercent: ActionParam.PrimitiveType<'double'>;
 
-    readonly shipmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,7 +141,7 @@ export namespace trackManufacture {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the progress percentage and status of a manufacture batch during production.
+     * Updates manufacturing progress percentage and quality inspection status for a batch.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: trackManufacture.Params,
@@ -132,21 +156,24 @@ export namespace trackManufacture {
 }
 
 /**
- * Updates the progress percentage and status of a manufacture batch during production.
+ * Updates manufacturing progress percentage and quality inspection status for a batch.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} batchId
- * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
+ * @param {ActionParam.PrimitiveType<"string">} batchCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isQualityPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} progressPercent
- * @param {ActionParam.PrimitiveType<"string">} [shipmentId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace trackManufacture {
 export interface trackManufacture extends ActionDefinition<trackManufacture.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'trackManufacture';
-    description: 'Updates the progress percentage and status of a manufacture batch during production.';
+    description: 'Updates manufacturing progress percentage and quality inspection status for a batch.';
     displayName: 'Track Manufacture';
     modifiedEntities: {
       ManufactureBatch: {

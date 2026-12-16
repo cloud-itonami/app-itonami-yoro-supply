@@ -18,25 +18,34 @@ import type {
 
 export namespace ShipmentRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'carrierCode'
     | 'createdAt'
     | 'dispatchedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'estimatedArrival'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isInTransit'
-    | 'shipmentId'
+    | 'isDelivered'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'trackingNumber'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationId';
+    | 'validationDigest';
 
   export interface Links {
     readonly carriedBatches: ManufactureBatch.ObjectSet;
-    readonly confirmingVerifications: $SingleLinkAccessor<DeliveryVerifiedRecord>;
+    readonly verifyingRecord: $SingleLinkAccessor<DeliveryVerifiedRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +73,12 @@ export namespace ShipmentRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'EstimatedArrival'
      */
     readonly estimatedArrival: $PropType['timestamp'] | undefined;
@@ -82,15 +97,27 @@ export namespace ShipmentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsInTransit'
+     *   display name: 'IsDelivered'
      */
-    readonly isInTransit: $PropType['boolean'] | undefined;
+    readonly isDelivered: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shipmentId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrackingNumber'
+     */
+    readonly trackingNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +130,6 @@ export namespace ShipmentRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationId'
-     */
-    readonly verificationId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,16 +151,16 @@ export interface ShipmentRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShipmentRecord';
-  primaryKeyApiName: 'shipmentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShipmentRecord.ObjectSet;
     props: ShipmentRecord.Props;
     linksType: ShipmentRecord.Links;
     strictProps: ShipmentRecord.StrictProps;
-    requiredProps: 'shipmentId';
+    requiredProps: 'entityId';
     apiName: 'ShipmentRecord';
-    description: 'Logistics record tracking the movement of manufactured goods from production to delivery.';
+    description: 'Logistics shipment tracking record covering dispatch, transit, and arrival.';
     displayName: 'Shipment Record';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface ShipmentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       carriedBatches: $ObjectMetadata.Link<ManufactureBatch, true>;
-      confirmingVerifications: $ObjectMetadata.Link<DeliveryVerifiedRecord, false>;
+      verifyingRecord: $ObjectMetadata.Link<DeliveryVerifiedRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shipmentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +215,12 @@ export interface ShipmentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EstimatedArrival'
        */
       estimatedArrival: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -206,15 +239,27 @@ export interface ShipmentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsInTransit'
+       *   display name: 'IsDelivered'
        */
-      isInTransit: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'OntologyVerificationState'
        */
-      shipmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrackingNumber'
+       */
+      trackingNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,16 +272,10 @@ export interface ShipmentRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationId'
-       */
-      verificationId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ShipmentRecord';
     status: 'ACTIVE';
-    titleProperty: 'shipmentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const ShipmentRecord = {
   type: 'object',
   apiName: 'ShipmentRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shipmentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShipmentRecord',

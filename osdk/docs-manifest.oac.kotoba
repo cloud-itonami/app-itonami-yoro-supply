@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-yoro-supply
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.yorosupplymateriallogistics.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-yoro-supply")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4944)
+    (:md/sha256 "cf0baf0b1aaac1801c3a8ec2e01841387cd6fb7da78c9c0f392ef628744a612d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/adr/0001-tests-load-kotoba-by-path-on-nbb.md")
+    (:md/role :adr)
+    (:md/bytes 4170)
+    (:md/sha256 "ee4b10c579816ab7ce2b7dd504b25f33e3a44619ef5876edae54cc2de1bcaf6c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 10274)
+    (:md/sha256 "98147c6e8a1c927f91bd771d29eaa00936436c2732ff5a232da6672078f46ded"))
+
+)

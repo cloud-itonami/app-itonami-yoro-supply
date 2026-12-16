@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.yorosupplylogistics.ontology
+(ontology cloud.itonami.yorosupplymateriallogistics.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yoro-supply")
-  (:iri-base "https://itonami.cloud/ns/yoro-supply-logistics#")
+  (:iri-base "https://itonami.cloud/ns/yoro-supply-material-logistics#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :yoro-supply-logistics/ProjectBom
+  (class :yoro-supply-material-logistics/ProjectBom
     (:extends [:kotoba/Resource])
-    (:implements [:yoro-supply-logistics/DomainGovernedArtifact])
-    (:primary-key :yoro-supply-logistics/bomId)
-    (:required [:yoro-supply-logistics/bomId :yoro-supply-logistics/projectCode :yoro-supply-logistics/totalQuantity :yoro-supply-logistics/phaseCount :yoro-supply-logistics/orderRef])
-    (:invariant "Every MaterialLineItem must reference a valid ProjectBOM, and the sum of line item quantities must equal the BOM totalQuantity.")
-    (:meaning "Invariant enforcer for ProjectBOM and MaterialLineItem consistency"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yoro-supply-material-logistics/entityId)
+    (:required [:yoro-supply-material-logistics/entityId :yoro-supply-material-logistics/projectCode :yoro-supply-material-logistics/totalMaterialCount :yoro-supply-material-logistics/phaseCount :yoro-supply-material-logistics/isArchived])
+    (:invariant "Every MaterialLineItem linked to a ProjectBom must have a non-empty specificationDigest and a positive quantity.")
+    (:meaning "Invariant enforcer ensuring BOM line items are fully specified before sourcing begins."))
 
-  (class :yoro-supply-logistics/MaterialLineItem
+  (class :yoro-supply-material-logistics/MaterialLineItem
     (:extends [:kotoba/Resource])
-    (:implements [:yoro-supply-logistics/DomainGovernedArtifact])
-    (:primary-key :yoro-supply-logistics/lineItemId)
-    (:required [:yoro-supply-logistics/lineItemId :yoro-supply-logistics/materialName :yoro-supply-logistics/specification :yoro-supply-logistics/quantity :yoro-supply-logistics/phaseIndex :yoro-supply-logistics/bomId])
-    (:invariant "A PurchaseOrder must transition through placed → confirmed → fulfilled in order; isConfirmed cannot be true before placedAt is set.")
-    (:meaning "State machine governing PurchaseOrder transitions"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yoro-supply-material-logistics/entityId)
+    (:required [:yoro-supply-material-logistics/entityId :yoro-supply-material-logistics/materialCode :yoro-supply-material-logistics/quantity :yoro-supply-material-logistics/unitOfMeasure :yoro-supply-material-logistics/specificationDigest :yoro-supply-material-logistics/isSourced])
+    (:invariant "A ShipmentRecord cannot be dispatched unless its linked PurchaseOrder has isSettled set to true.")
+    (:meaning "Governance gate preventing shipment dispatch until financial settlement is confirmed."))
 
-  (class :yoro-supply-logistics/PurchaseOrder
+  (class :yoro-supply-material-logistics/PurchaseOrder
     (:extends [:kotoba/Resource])
-    (:implements [:yoro-supply-logistics/DomainGovernedArtifact])
-    (:primary-key :yoro-supply-logistics/orderRef)
-    (:required [:yoro-supply-logistics/orderRef :yoro-supply-logistics/supplierCode :yoro-supply-logistics/totalCost :yoro-supply-logistics/placedAt :yoro-supply-logistics/isConfirmed :yoro-supply-logistics/batchId])
-    (:invariant "progressPercent must be monotonically non-decreasing from 0.0 to 100.0; isQualityPassed can only be set when progressPercent equals 100.0.")
-    (:meaning "Tracking invariant for ManufactureBatch lifecycle"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yoro-supply-material-logistics/entityId)
+    (:required [:yoro-supply-material-logistics/entityId :yoro-supply-material-logistics/orderNumber :yoro-supply-material-logistics/totalCost :yoro-supply-material-logistics/currencyCode :yoro-supply-material-logistics/placedAt :yoro-supply-material-logistics/isSettled])
+    (:invariant "A ManufactureBatch must have isQualityPassed equal to true and progressPercent equal to 100.0 before a ShipmentRecord can reference it.")
+    (:meaning "Quality control invariant ensuring batches meet specification before shipment."))
 
-  (class :yoro-supply-logistics/ManufactureBatch
+  (class :yoro-supply-material-logistics/ManufactureBatch
     (:extends [:kotoba/Resource])
-    (:implements [:yoro-supply-logistics/DomainGovernedArtifact])
-    (:primary-key :yoro-supply-logistics/batchId)
-    (:required [:yoro-supply-logistics/batchId :yoro-supply-logistics/progressPercent :yoro-supply-logistics/startedAt :yoro-supply-logistics/completedAt :yoro-supply-logistics/isQualityPassed :yoro-supply-logistics/shipmentId])
-    (:invariant "A ShipmentRecord must be linked to at least one ManufactureBatch, and a DeliveryVerifiedRecord cannot exist without a corresponding dispatch")
-    (:meaning "Logistics chain integrity across shipment and verification"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yoro-supply-material-logistics/entityId)
+    (:required [:yoro-supply-material-logistics/entityId :yoro-supply-material-logistics/batchCode :yoro-supply-material-logistics/progressPercent :yoro-supply-material-logistics/startedAt :yoro-supply-material-logistics/completedAt :yoro-supply-material-logistics/isQualityPassed])
+    (:invariant "A DeliveryVerifiedRecord must contain a non-empty verificationDigest and an executionMode value of either VALIDATE_ONLY or VALIDATE_AND_EXEC")
+    (:meaning "Cryptographic binding ensuring verification records are tied to specific execution modes."))
 
-  (class :yoro-supply-logistics/ShipmentRecord
+  (class :yoro-supply-material-logistics/ShipmentRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yoro-supply-logistics/DomainGovernedArtifact])
-    (:primary-key :yoro-supply-logistics/shipmentId)
-    (:required [:yoro-supply-logistics/shipmentId :yoro-supply-logistics/carrierCode :yoro-supply-logistics/dispatchedAt :yoro-supply-logistics/estimatedArrival :yoro-supply-logistics/isInTransit :yoro-supply-logistics/verificationId])
-    (:invariant "Every DeliveryVerifiedRecord must have a non-empty attestationRef, and isFullyVerified must be true only when defectCount equals zero.")
-    (:meaning "Ensures delivery verification produces valid attestation references"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yoro-supply-material-logistics/entityId)
+    (:required [:yoro-supply-material-logistics/entityId :yoro-supply-material-logistics/trackingNumber :yoro-supply-material-logistics/carrierCode :yoro-supply-material-logistics/dispatchedAt :yoro-supply-material-logistics/estimatedArrival :yoro-supply-material-logistics/isDelivered])
+    (:invariant "No action may transition an object to an egress-permitted state unless the green-cross egress posture flag is explicitly authorized.")
+    (:meaning "ADR-2608130100 compliance invariant controlling data egress permissions."))
 
-  (class :yoro-supply-logistics/DeliveryVerifiedRecord
+  (class :yoro-supply-material-logistics/DeliveryVerifiedRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yoro-supply-logistics/DomainGovernedArtifact])
-    (:primary-key :yoro-supply-logistics/verificationId)
-    (:required [:yoro-supply-logistics/verificationId :yoro-supply-logistics/verifiedAt :yoro-supply-logistics/attestationRef :yoro-supply-logistics/isFullyVerified :yoro-supply-logistics/defectCount])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yoro-supply-material-logistics/entityId)
+    (:required [:yoro-supply-material-logistics/entityId :yoro-supply-material-logistics/verificationDigest :yoro-supply-material-logistics/verifiedAt :yoro-supply-material-logistics/defectCount :yoro-supply-material-logistics/isAccepted])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Final output record confirming successful delivery and verification of materials per BOM."))
+    (:meaning "Final verification record confirming delivery against BOM specifications and quality gates."))
 
-  (relation :yoro-supply-logistics/bomContainsLineItem
-    (:from :yoro-supply-logistics/ProjectBom)
-    (:to :yoro-supply-logistics/MaterialLineItem)
-    (:foreign-key :yoro-supply-logistics/bomId))
+  (relation :yoro-supply-material-logistics/bomContainsLineItem
+    (:from :yoro-supply-material-logistics/ProjectBom)
+    (:to :yoro-supply-material-logistics/MaterialLineItem)
+    (:foreign-key :yoro-supply-material-logistics/entityId))
 
-  (relation :yoro-supply-logistics/orderFulfillsBom
-    (:from :yoro-supply-logistics/PurchaseOrder)
-    (:to :yoro-supply-logistics/ProjectBom)
-    (:foreign-key :yoro-supply-logistics/orderRef))
+  (relation :yoro-supply-material-logistics/orderCoversLineItem
+    (:from :yoro-supply-material-logistics/PurchaseOrder)
+    (:to :yoro-supply-material-logistics/MaterialLineItem)
+    (:foreign-key :yoro-supply-material-logistics/entityId))
 
-  (relation :yoro-supply-logistics/batchTracksOrder
-    (:from :yoro-supply-logistics/ManufactureBatch)
-    (:to :yoro-supply-logistics/PurchaseOrder)
-    (:foreign-key :yoro-supply-logistics/batchId))
+  (relation :yoro-supply-material-logistics/batchProducesForOrder
+    (:from :yoro-supply-material-logistics/ManufactureBatch)
+    (:to :yoro-supply-material-logistics/PurchaseOrder)
+    (:foreign-key :yoro-supply-material-logistics/entityId))
 
-  (relation :yoro-supply-logistics/shipmentCarriesBatch
-    (:from :yoro-supply-logistics/ShipmentRecord)
-    (:to :yoro-supply-logistics/ManufactureBatch)
-    (:foreign-key :yoro-supply-logistics/shipmentId))
+  (relation :yoro-supply-material-logistics/shipmentCarriesBatch
+    (:from :yoro-supply-material-logistics/ShipmentRecord)
+    (:to :yoro-supply-material-logistics/ManufactureBatch)
+    (:foreign-key :yoro-supply-material-logistics/entityId))
 
-  (relation :yoro-supply-logistics/verificationConfirmsShipment
-    (:from :yoro-supply-logistics/DeliveryVerifiedRecord)
-    (:to :yoro-supply-logistics/ShipmentRecord)
-    (:foreign-key :yoro-supply-logistics/verificationId))
+  (relation :yoro-supply-material-logistics/verificationConfirmsShipment
+    (:from :yoro-supply-material-logistics/DeliveryVerifiedRecord)
+    (:to :yoro-supply-material-logistics/ShipmentRecord)
+    (:foreign-key :yoro-supply-material-logistics/entityId))
 
-  (action :yoro-supply-logistics/select-supplier
-    (:target :yoro-supply-logistics/PurchaseOrder)
+  (cross-relation :yoro-supply-material-logistics/yoroSupplyMaterialLogisticsToRepositoryAnchor
+    (:from :yoro-supply-material-logistics/ProjectBom)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yoro-supply-material-logistics/repositoryAnchorId))
+
+  (cross-relation :yoro-supply-material-logistics/yoroSupplyMaterialLogisticsToCanonicalParent
+    (:from :yoro-supply-material-logistics/ProjectBom)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yoro-supply-material-logistics/canonicalTargetId))
+
+  (action :yoro-supply-material-logistics/place-order
+    (:target :yoro-supply-material-logistics/PurchaseOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assigns a supplier to a purchase order based on sourcing criteria and supplier selection logic."))
+    (:meaning "Creates a new purchase order against selected material line items and records placement timestamp."))
 
-  (action :yoro-supply-logistics/place-order
-    (:target :yoro-supply-logistics/PurchaseOrder)
+  (action :yoro-supply-material-logistics/select-supplier
+    (:target :yoro-supply-material-logistics/PurchaseOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Finalizes and places a purchase order, setting the placedAt timestamp and confirming the order."))
+    (:meaning "Assigns a supplier to an existing purchase order and updates sourcing status."))
 
-  (action :yoro-supply-logistics/track-manufacture
-    (:target :yoro-supply-logistics/ManufactureBatch)
+  (action :yoro-supply-material-logistics/track-manufacture
+    (:target :yoro-supply-material-logistics/ManufactureBatch)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the progress percentage and status of a manufacture batch during production."))
+    (:meaning "Updates manufacturing progress percentage and quality inspection status for a batch."))
 
-  (action :yoro-supply-logistics/dispatch-shipment
-    (:target :yoro-supply-logistics/ShipmentRecord)
+  (action :yoro-supply-material-logistics/dispatch-shipment
+    (:target :yoro-supply-material-logistics/ShipmentRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Dispatches a shipment record, assigning a carrier and setting the dispatchedAt timestamp."))
+    (:meaning "Creates or updates a shipment record with carrier assignment and dispatch timestamp."))
 
-  (action :yoro-supply-logistics/verify-delivery
-    (:target :yoro-supply-logistics/DeliveryVerifiedRecord)
+  (action :yoro-supply-material-logistics/verify-delivery
+    (:target :yoro-supply-material-logistics/DeliveryVerifiedRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Executes delivery verification for a shipment, producing the verified record and material attestation."))
+    (:meaning "Executes delivery verification against BOM specifications, computing verification digest and acceptance decision."))
 
 )

@@ -6,8 +6,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   DeliveryVerifiedRecord,
+  RepositoryAnchor,
   ManufactureBatch,
   MaterialLineItem,
+  SekaiShushuDomain,
   ProjectBom,
   PurchaseOrder,
   ShipmentRecord,

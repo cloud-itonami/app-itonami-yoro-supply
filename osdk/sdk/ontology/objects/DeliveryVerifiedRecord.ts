@@ -17,29 +17,32 @@ import type {
 
 export namespace DeliveryVerifiedRecord {
   export type PropertyKeys =
-    | 'attestationRef'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'defectCount'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFullyVerified'
+    | 'isAccepted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationId'
+    | 'verificationDigest'
     | 'verifiedAt';
 
   export interface Links {
-    readonly confirmedShipments: ShipmentRecord.ObjectSet;
+    readonly verifiedShipments: ShipmentRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +64,12 @@ export namespace DeliveryVerifiedRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,9 +82,21 @@ export namespace DeliveryVerifiedRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsFullyVerified'
+     *   display name: 'IsAccepted'
      */
-    readonly isFullyVerified: $PropType['boolean'] | undefined;
+    readonly isAccepted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,9 +112,9 @@ export namespace DeliveryVerifiedRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationId'
+     *   display name: 'VerificationDigest'
      */
-    readonly verificationId: $PropType['string'];
+    readonly verificationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface DeliveryVerifiedRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DeliveryVerifiedRecord';
-  primaryKeyApiName: 'verificationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DeliveryVerifiedRecord.ObjectSet;
     props: DeliveryVerifiedRecord.Props;
     linksType: DeliveryVerifiedRecord.Links;
     strictProps: DeliveryVerifiedRecord.StrictProps;
-    requiredProps: 'verificationId';
+    requiredProps: 'entityId';
     apiName: 'DeliveryVerifiedRecord';
-    description: 'Final output record confirming successful delivery and verification of materials per BOM.';
+    description: 'Final verification record confirming delivery against BOM specifications and quality gates.';
     displayName: 'Delivery Verified Record';
     icon: {
       type: 'blueprint';
@@ -139,24 +160,24 @@ export interface DeliveryVerifiedRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      confirmedShipments: $ObjectMetadata.Link<ShipmentRecord, true>;
+      verifiedShipments: $ObjectMetadata.Link<ShipmentRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'verificationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationRef'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +199,12 @@ export interface DeliveryVerifiedRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,9 +217,21 @@ export interface DeliveryVerifiedRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFullyVerified'
+       *   display name: 'IsAccepted'
        */
-      isFullyVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAccepted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,9 +247,9 @@ export interface DeliveryVerifiedRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationId'
+       *   display name: 'VerificationDigest'
        */
-      verificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      verificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface DeliveryVerifiedRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.DeliveryVerifiedRecord';
     status: 'ACTIVE';
-    titleProperty: 'verificationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const DeliveryVerifiedRecord = {
   type: 'object',
   apiName: 'DeliveryVerifiedRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'verificationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DeliveryVerifiedRecord',

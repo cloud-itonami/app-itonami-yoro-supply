@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MaterialLineItem } from './MaterialLineItem.js';
-import type { PurchaseOrder } from './PurchaseOrder.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +19,34 @@ import type {
 
 export namespace ProjectBom {
   export type PropertyKeys =
-    | 'bomId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'orderRef'
+    | 'isArchived'
+    | 'ontologyVerificationState'
     | 'phaseCount'
     | 'projectCode'
-    | 'totalQuantity'
+    | 'repositoryAnchorId'
+    | 'totalMaterialCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fulfillingOrders: $SingleLinkAccessor<PurchaseOrder>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly lineItems: MaterialLineItem.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BomId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bomId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +62,12 @@ export namespace ProjectBom {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,9 +80,15 @@ export namespace ProjectBom {
     /**
      *   property status: active
      *
-     *   display name: 'OrderRef'
+     *   display name: 'IsArchived'
      */
-    readonly orderRef: $PropType['string'] | undefined;
+    readonly isArchived: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +104,15 @@ export namespace ProjectBom {
     /**
      *   property status: active
      *
-     *   display name: 'TotalQuantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalQuantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalMaterialCount'
+     */
+    readonly totalMaterialCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +146,16 @@ export interface ProjectBom extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ProjectBom';
-  primaryKeyApiName: 'bomId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ProjectBom.ObjectSet;
     props: ProjectBom.Props;
     linksType: ProjectBom.Links;
     strictProps: ProjectBom.StrictProps;
-    requiredProps: 'bomId';
+    requiredProps: 'entityId';
     apiName: 'ProjectBom';
-    description: 'Material list with specifications, phases, and quantities that serves as the primary input to the yoro-supply actor.';
+    description: 'Top-level BOM record containing material specifications, phases, and quantities for a sourcing project.';
     displayName: 'Project Bill of Materials';
     icon: {
       type: 'blueprint';
@@ -141,25 +164,26 @@ export interface ProjectBom extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fulfillingOrders: $ObjectMetadata.Link<PurchaseOrder, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       lineItems: $ObjectMetadata.Link<MaterialLineItem, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bomId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BomId'
+       *   display name: 'CanonicalTargetId'
        */
-      bomId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,6 +199,12 @@ export interface ProjectBom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -187,9 +217,15 @@ export interface ProjectBom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrderRef'
+       *   display name: 'IsArchived'
        */
-      orderRef: $PropertyDef<'string', 'nullable', 'single'>;
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +241,15 @@ export interface ProjectBom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalQuantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalMaterialCount'
+       */
+      totalMaterialCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +265,7 @@ export interface ProjectBom extends $ObjectTypeDefinition {
     };
     rid: 'ri.ProjectBom';
     status: 'ACTIVE';
-    titleProperty: 'bomId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +275,7 @@ export const ProjectBom = {
   type: 'object',
   apiName: 'ProjectBom',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bomId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ProjectBom',

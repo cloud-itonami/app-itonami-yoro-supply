@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProjectBom } from './ProjectBom.js';
+import type { PurchaseOrder } from './PurchaseOrder.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,20 +18,24 @@ import type {
 
 export namespace MaterialLineItem {
   export type PropertyKeys =
-    | 'bomId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lineItemId'
-    | 'materialName'
-    | 'phaseIndex'
+    | 'isSourced'
+    | 'materialCode'
+    | 'ontologyVerificationState'
     | 'quantity'
-    | 'specification'
+    | 'repositoryAnchorId'
+    | 'specificationDigest'
+    | 'unitOfMeasure'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly coveringOrder: $SingleLinkAccessor<PurchaseOrder>;
     readonly parentBom: $SingleLinkAccessor<ProjectBom>;
   }
 
@@ -38,9 +43,9 @@ export namespace MaterialLineItem {
     /**
      *   property status: active
      *
-     *   display name: 'BomId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bomId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +61,12 @@ export namespace MaterialLineItem {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,33 +79,45 @@ export namespace MaterialLineItem {
     /**
      *   property status: active
      *
-     *   display name: 'LineItemId'
+     *   display name: 'IsSourced'
      */
-    readonly lineItemId: $PropType['string'];
+    readonly isSourced: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialName'
+     *   display name: 'MaterialCode'
      */
-    readonly materialName: $PropType['string'] | undefined;
+    readonly materialCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseIndex'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseIndex: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Quantity'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly quantity: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Specification'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly specification: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecificationDigest'
+     */
+    readonly specificationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnitOfMeasure'
+     */
+    readonly unitOfMeasure: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +151,16 @@ export interface MaterialLineItem extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MaterialLineItem';
-  primaryKeyApiName: 'lineItemId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MaterialLineItem.ObjectSet;
     props: MaterialLineItem.Props;
     linksType: MaterialLineItem.Links;
     strictProps: MaterialLineItem.StrictProps;
-    requiredProps: 'lineItemId';
+    requiredProps: 'entityId';
     apiName: 'MaterialLineItem';
-    description: 'Individual material entry within a ProjectBOM with specifications and quantities.';
+    description: 'Individual material specification within a BOM, including quantity, unit, and sourcing requirements.';
     displayName: 'Material Line Item';
     icon: {
       type: 'blueprint';
@@ -146,24 +169,25 @@ export interface MaterialLineItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      coveringOrder: $ObjectMetadata.Link<PurchaseOrder, false>;
       parentBom: $ObjectMetadata.Link<ProjectBom, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lineItemId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BomId'
+       *   display name: 'CanonicalTargetId'
        */
-      bomId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +203,12 @@ export interface MaterialLineItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,33 +221,45 @@ export interface MaterialLineItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LineItemId'
+       *   display name: 'IsSourced'
        */
-      lineItemId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isSourced: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialName'
+       *   display name: 'MaterialCode'
        */
-      materialName: $PropertyDef<'string', 'nullable', 'single'>;
+      materialCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseIndex'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Quantity'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      quantity: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Specification'
+       *   display name: 'RepositoryAnchorId'
        */
-      specification: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecificationDigest'
+       */
+      specificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnitOfMeasure'
+       */
+      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +275,7 @@ export interface MaterialLineItem extends $ObjectTypeDefinition {
     };
     rid: 'ri.MaterialLineItem';
     status: 'ACTIVE';
-    titleProperty: 'lineItemId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +285,7 @@ export const MaterialLineItem = {
   type: 'object',
   apiName: 'MaterialLineItem',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lineItemId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MaterialLineItem',
