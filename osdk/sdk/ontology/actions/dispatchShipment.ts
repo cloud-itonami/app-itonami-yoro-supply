@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchShipment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     carrierCode: {
       displayName: 'CarrierCode';
       multiplicity: false;
@@ -35,10 +41,16 @@ export namespace dispatchShipment {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     estimatedArrival: {
       displayName: 'EstimatedArrival';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     executionMode: {
@@ -53,14 +65,26 @@ export namespace dispatchShipment {
       nullable: false;
       type: 'string';
     };
-    isInTransit: {
-      displayName: 'IsInTransit';
+    isDelivered: {
+      displayName: 'IsDelivered';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    shipmentId: {
-      displayName: 'ShipmentId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    trackingNumber: {
+      displayName: 'TrackingNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,18 +101,14 @@ export namespace dispatchShipment {
       nullable: false;
       type: 'string';
     };
-    verificationId: {
-      displayName: 'VerificationId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Dispatches a shipment record, assigning a carrier and setting the dispatchedAt timestamp.
+   * Creates or updates a shipment record with carrier assignment and dispatch timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly carrierCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -97,27 +117,31 @@ export namespace dispatchShipment {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly estimatedArrival: ActionParam.PrimitiveType<'timestamp'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly estimatedArrival?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isInTransit?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDelivered?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly shipmentId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly trackingNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verificationId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Dispatches a shipment record, assigning a carrier and setting the dispatchedAt timestamp.
+     * Creates or updates a shipment record with carrier assignment and dispatch timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchShipment.Params,
@@ -132,29 +156,32 @@ export namespace dispatchShipment {
 }
 
 /**
- * Dispatches a shipment record, assigning a carrier and setting the dispatchedAt timestamp.
+ * Creates or updates a shipment record with carrier assignment and dispatch timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} carrierCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} estimatedArrival
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [estimatedArrival]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isInTransit]
- * @param {ActionParam.PrimitiveType<"string">} shipmentId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDelivered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} trackingNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [verificationId]
  */
 export interface dispatchShipment extends ActionDefinition<dispatchShipment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchShipment';
-    description: 'Dispatches a shipment record, assigning a carrier and setting the dispatchedAt timestamp.';
+    description: 'Creates or updates a shipment record with carrier assignment and dispatch timestamp.';
     displayName: 'Dispatch Shipment';
     modifiedEntities: {
       ShipmentRecord: {

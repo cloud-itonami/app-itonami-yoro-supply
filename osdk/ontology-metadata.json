@@ -2,7 +2,7 @@
   "actionTypes": {
     "dispatch-shipment": {
       "apiName": "dispatch-shipment",
-      "description": "Dispatches a shipment record, assigning a carrier and setting the dispatchedAt timestamp.",
+      "description": "Creates or updates a shipment record with carrier assignment and dispatch timestamp.",
       "displayName": "Dispatch Shipment",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "carrierCode": {
           "dataType": {
             "type": "string"
@@ -47,13 +56,22 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "estimatedArrival": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "EstimatedArrival",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -118,21 +136,39 @@
             }
           }
         },
-        "isInTransit": {
+        "isDelivered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsInTransit",
+          "displayName": "IsDelivered",
           "required": false,
           "typeClasses": []
         },
-        "shipmentId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShipmentId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "trackingNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrackingNumber",
           "required": true,
           "typeClasses": []
         },
@@ -153,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verificationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerificationId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.dispatch-shipment",
@@ -169,7 +196,7 @@
     },
     "place-order": {
       "apiName": "place-order",
-      "description": "Finalizes and places a purchase order, setting the placedAt timestamp and confirming the order.",
+      "description": "Creates a new purchase order against selected material line items and records placement timestamp.",
       "displayName": "Place Order",
       "operations": [
         {
@@ -178,12 +205,12 @@
         }
       ],
       "parameters": {
-        "batchId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BatchId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -196,12 +223,30 @@
           "required": true,
           "typeClasses": []
         },
+        "currencyCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrencyCode",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -267,21 +312,30 @@
             }
           }
         },
-        "isConfirmed": {
+        "isSettled": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsConfirmed",
+          "displayName": "IsSettled",
           "required": false,
           "typeClasses": []
         },
-        "orderRef": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrderRef",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "orderNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrderNumber",
           "required": true,
           "typeClasses": []
         },
@@ -291,16 +345,16 @@
           },
           "description": "",
           "displayName": "PlacedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "supplierCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SupplierCode",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "totalCost": {
@@ -336,7 +390,7 @@
     },
     "select-supplier": {
       "apiName": "select-supplier",
-      "description": "Assigns a supplier to a purchase order based on sourcing criteria and supplier selection logic.",
+      "description": "Assigns a supplier to an existing purchase order and updates sourcing status.",
       "displayName": "Select Supplier",
       "operations": [
         {
@@ -345,12 +399,12 @@
         }
       ],
       "parameters": {
-        "batchId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BatchId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -363,12 +417,30 @@
           "required": true,
           "typeClasses": []
         },
+        "currencyCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrencyCode",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -434,21 +506,30 @@
             }
           }
         },
-        "isConfirmed": {
+        "isSettled": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsConfirmed",
+          "displayName": "IsSettled",
           "required": false,
           "typeClasses": []
         },
-        "orderRef": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrderRef",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "orderNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrderNumber",
           "required": true,
           "typeClasses": []
         },
@@ -458,16 +539,16 @@
           },
           "description": "",
           "displayName": "PlacedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "supplierCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SupplierCode",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "totalCost": {
@@ -503,7 +584,7 @@
     },
     "track-manufacture": {
       "apiName": "track-manufacture",
-      "description": "Updates the progress percentage and status of a manufacture batch during production.",
+      "description": "Updates manufacturing progress percentage and quality inspection status for a batch.",
       "displayName": "Track Manufacture",
       "operations": [
         {
@@ -512,13 +593,22 @@
         }
       ],
       "parameters": {
-        "batchId": {
+        "batchCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BatchId",
+          "displayName": "BatchCode",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "completedAt": {
@@ -527,7 +617,7 @@
           },
           "description": "",
           "displayName": "CompletedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -545,6 +635,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -619,6 +718,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "progressPercent": {
           "dataType": {
             "type": "double"
@@ -628,12 +736,12 @@
           "required": true,
           "typeClasses": []
         },
-        "shipmentId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShipmentId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +778,7 @@
     },
     "verify-delivery": {
       "apiName": "verify-delivery",
-      "description": "Executes delivery verification for a shipment, producing the verified record and material attestation.",
+      "description": "Executes delivery verification against BOM specifications, computing verification digest and acceptance decision.",
       "displayName": "Verify Delivery",
       "operations": [
         {
@@ -679,13 +787,13 @@
         }
       ],
       "parameters": {
-        "attestationRef": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationRef",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -703,7 +811,7 @@
           },
           "description": "",
           "displayName": "DefectCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -712,6 +820,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -777,13 +894,31 @@
             }
           }
         },
-        "isFullyVerified": {
+        "isAccepted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFullyVerified",
-          "required": true,
+          "displayName": "IsAccepted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -804,12 +939,12 @@
           "required": true,
           "typeClasses": []
         },
-        "verificationId": {
+        "verificationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VerificationId",
+          "displayName": "VerificationDigest",
           "required": true,
           "typeClasses": []
         },
@@ -829,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yoro-supply under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DeliveryVerifiedRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,9 +1075,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "confirmedShipments",
+          "apiName": "verifiedShipments",
           "cardinality": "MANY",
-          "displayName": "confirmedShipments",
+          "displayName": "verifiedShipments",
           "linkTypeRid": "ri.DeliveryVerifiedRecord.verification-confirms-shipment.ShipmentRecord",
           "objectTypeApiName": "ShipmentRecord",
           "status": "ACTIVE"
@@ -960,7 +1087,7 @@
         "aliases": [],
         "apiName": "DeliveryVerifiedRecord",
         "datasources": [],
-        "description": "Final output record confirming successful delivery and verification of materials per BOM.",
+        "description": "Final verification record confirming delivery against BOM specifications and quality gates.",
         "displayName": "Delivery Verified Record",
         "icon": {
           "color": "#2D72D2",
@@ -968,14 +1095,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "verificationId",
+        "primaryKey": "entityId",
         "properties": {
-          "attestationRef": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestationRef",
-            "rid": "ri.DeliveryVerifiedRecord.attestationRef",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeliveryVerifiedRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1018,6 +1145,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DeliveryVerifiedRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1042,12 +1181,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFullyVerified": {
+          "isAccepted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFullyVerified",
-            "rid": "ri.DeliveryVerifiedRecord.isFullyVerified",
+            "displayName": "IsAccepted",
+            "rid": "ri.DeliveryVerifiedRecord.isAccepted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeliveryVerifiedRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeliveryVerifiedRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1078,12 +1241,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verificationId": {
+          "verificationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerificationId",
-            "rid": "ri.DeliveryVerifiedRecord.verificationId",
+            "displayName": "VerificationDigest",
+            "rid": "ri.DeliveryVerifiedRecord.verificationDigest",
             "status": {
               "type": "active"
             },
@@ -1105,14 +1268,14 @@
         },
         "rid": "ri.DeliveryVerifiedRecord",
         "status": "ACTIVE",
-        "titleProperty": "verificationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ManufactureBatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1121,18 +1284,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceOrders",
+          "apiName": "producingOrders",
           "cardinality": "MANY",
-          "displayName": "sourceOrders",
-          "linkTypeRid": "ri.ManufactureBatch.batch-tracks-order.PurchaseOrder",
+          "displayName": "producingOrders",
+          "linkTypeRid": "ri.ManufactureBatch.batch-produces-for-order.PurchaseOrder",
           "objectTypeApiName": "PurchaseOrder",
           "status": "ACTIVE"
         },
         {
-          "apiName": "shippingShipment",
+          "apiName": "carryingShipment",
           "cardinality": "ONE",
-          "displayName": "shippingShipment",
-          "foreignKeyPropertyApiName": "shipmentId",
+          "displayName": "carryingShipment",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ShipmentRecord.shipment-carries-batch.ManufactureBatch",
           "objectTypeApiName": "ShipmentRecord",
           "status": "ACTIVE"
@@ -1142,7 +1305,7 @@
         "aliases": [],
         "apiName": "ManufactureBatch",
         "datasources": [],
-        "description": "Tracking record for a batch of materials through the manufacturing process.",
+        "description": "Production batch tracking record for manufacturing progress against BOM phases.",
         "displayName": "Manufacture Batch",
         "icon": {
           "color": "#2D72D2",
@@ -1150,14 +1313,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "batchId",
+        "primaryKey": "entityId",
         "properties": {
-          "batchId": {
+          "batchCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.ManufactureBatch.batchId",
+            "displayName": "BatchCode",
+            "rid": "ri.ManufactureBatch.batchCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ManufactureBatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1200,6 +1375,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ManufactureBatch.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1236,6 +1423,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ManufactureBatch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "progressPercent": {
             "dataType": {
               "type": "double"
@@ -1248,12 +1447,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shipmentId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShipmentId",
-            "rid": "ri.ManufactureBatch.shipmentId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ManufactureBatch.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1299,14 +1498,14 @@
         },
         "rid": "ri.ManufactureBatch",
         "status": "ACTIVE",
-        "titleProperty": "batchId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MaterialLineItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1318,9 +1517,18 @@
           "apiName": "parentBom",
           "cardinality": "ONE",
           "displayName": "parentBom",
-          "foreignKeyPropertyApiName": "bomId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ProjectBom.bom-contains-line-item.MaterialLineItem",
           "objectTypeApiName": "ProjectBom",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveringOrder",
+          "cardinality": "ONE",
+          "displayName": "coveringOrder",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PurchaseOrder.order-covers-line-item.MaterialLineItem",
+          "objectTypeApiName": "PurchaseOrder",
           "status": "ACTIVE"
         }
       ],
@@ -1328,7 +1536,7 @@
         "aliases": [],
         "apiName": "MaterialLineItem",
         "datasources": [],
-        "description": "Individual material entry within a ProjectBOM with specifications and quantities.",
+        "description": "Individual material specification within a BOM, including quantity, unit, and sourcing requirements.",
         "displayName": "Material Line Item",
         "icon": {
           "color": "#2D72D2",
@@ -1336,14 +1544,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "lineItemId",
+        "primaryKey": "entityId",
         "properties": {
-          "bomId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BomId",
-            "rid": "ri.MaterialLineItem.bomId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaterialLineItem.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1374,6 +1582,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MaterialLineItem.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1398,36 +1618,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lineItemId": {
+          "isSourced": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "LineItemId",
-            "rid": "ri.MaterialLineItem.lineItemId",
+            "displayName": "IsSourced",
+            "rid": "ri.MaterialLineItem.isSourced",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "materialName": {
+          "materialCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MaterialName",
-            "rid": "ri.MaterialLineItem.materialName",
+            "displayName": "MaterialCode",
+            "rid": "ri.MaterialLineItem.materialCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseIndex": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PhaseIndex",
-            "rid": "ri.MaterialLineItem.phaseIndex",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaterialLineItem.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1436,7 +1656,7 @@
           },
           "quantity": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "Quantity",
             "rid": "ri.MaterialLineItem.quantity",
@@ -1446,12 +1666,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specification": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Specification",
-            "rid": "ri.MaterialLineItem.specification",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaterialLineItem.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "specificationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpecificationDigest",
+            "rid": "ri.MaterialLineItem.specificationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unitOfMeasure": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UnitOfMeasure",
+            "rid": "ri.MaterialLineItem.unitOfMeasure",
             "status": {
               "type": "active"
             },
@@ -1485,14 +1729,14 @@
         },
         "rid": "ri.MaterialLineItem",
         "status": "ACTIVE",
-        "titleProperty": "lineItemId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProjectBom": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1509,12 +1753,21 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "fulfillingOrders",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "fulfillingOrders",
-          "foreignKeyPropertyApiName": "orderRef",
-          "linkTypeRid": "ri.PurchaseOrder.order-fulfills-bom.ProjectBom",
-          "objectTypeApiName": "PurchaseOrder",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yoro-supply-material-logistics-to-repository-anchor.ProjectBom",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yoro-supply-material-logistics-to-canonical-parent.ProjectBom",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1522,7 +1775,7 @@
         "aliases": [],
         "apiName": "ProjectBom",
         "datasources": [],
-        "description": "Material list with specifications, phases, and quantities that serves as the primary input to the yoro-supply actor.",
+        "description": "Top-level BOM record containing material specifications, phases, and quantities for a sourcing project.",
         "displayName": "Project Bill of Materials",
         "icon": {
           "color": "#2D72D2",
@@ -1530,14 +1783,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "bomId",
+        "primaryKey": "entityId",
         "properties": {
-          "bomId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BomId",
-            "rid": "ri.ProjectBom.bomId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProjectBom.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1568,6 +1821,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ProjectBom.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1592,12 +1857,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "orderRef": {
+          "isArchived": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsArchived",
+            "rid": "ri.ProjectBom.isArchived",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrderRef",
-            "rid": "ri.ProjectBom.orderRef",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProjectBom.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1628,12 +1905,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalQuantity": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProjectBom.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalMaterialCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalQuantity",
-            "rid": "ri.ProjectBom.totalQuantity",
+            "displayName": "TotalMaterialCount",
+            "rid": "ri.ProjectBom.totalMaterialCount",
             "status": {
               "type": "active"
             },
@@ -1667,14 +1956,14 @@
         },
         "rid": "ri.ProjectBom",
         "status": "ACTIVE",
-        "titleProperty": "bomId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PurchaseOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1683,19 +1972,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "fulfilledBoms",
+          "apiName": "coveredItems",
           "cardinality": "MANY",
-          "displayName": "fulfilledBoms",
-          "linkTypeRid": "ri.PurchaseOrder.order-fulfills-bom.ProjectBom",
-          "objectTypeApiName": "ProjectBom",
+          "displayName": "coveredItems",
+          "linkTypeRid": "ri.PurchaseOrder.order-covers-line-item.MaterialLineItem",
+          "objectTypeApiName": "MaterialLineItem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "trackedBatches",
+          "apiName": "producingBatch",
           "cardinality": "ONE",
-          "displayName": "trackedBatches",
-          "foreignKeyPropertyApiName": "batchId",
-          "linkTypeRid": "ri.ManufactureBatch.batch-tracks-order.PurchaseOrder",
+          "displayName": "producingBatch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ManufactureBatch.batch-produces-for-order.PurchaseOrder",
           "objectTypeApiName": "ManufactureBatch",
           "status": "ACTIVE"
         }
@@ -1704,7 +1993,7 @@
         "aliases": [],
         "apiName": "PurchaseOrder",
         "datasources": [],
-        "description": "Order placed with a selected supplier for materials defined in the BOM.",
+        "description": "Order record placed against selected suppliers for material procurement.",
         "displayName": "Purchase Order",
         "icon": {
           "color": "#2D72D2",
@@ -1712,14 +2001,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "orderRef",
+        "primaryKey": "entityId",
         "properties": {
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.PurchaseOrder.batchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PurchaseOrder.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1738,12 +2027,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "currencyCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrencyCode",
+            "rid": "ri.PurchaseOrder.currencyCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PurchaseOrder.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PurchaseOrder.entityId",
             "status": {
               "type": "active"
             },
@@ -1774,24 +2087,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConfirmed": {
+          "isSettled": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsConfirmed",
-            "rid": "ri.PurchaseOrder.isConfirmed",
+            "displayName": "IsSettled",
+            "rid": "ri.PurchaseOrder.isSettled",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "orderRef": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrderRef",
-            "rid": "ri.PurchaseOrder.orderRef",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PurchaseOrder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orderNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrderNumber",
+            "rid": "ri.PurchaseOrder.orderNumber",
             "status": {
               "type": "active"
             },
@@ -1810,12 +2135,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supplierCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SupplierCode",
-            "rid": "ri.PurchaseOrder.supplierCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PurchaseOrder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1861,14 +2186,14 @@
         },
         "rid": "ri.PurchaseOrder",
         "status": "ACTIVE",
-        "titleProperty": "orderRef"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShipmentRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1885,10 +2210,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "confirmingVerifications",
+          "apiName": "verifyingRecord",
           "cardinality": "ONE",
-          "displayName": "confirmingVerifications",
-          "foreignKeyPropertyApiName": "verificationId",
+          "displayName": "verifyingRecord",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.DeliveryVerifiedRecord.verification-confirms-shipment.ShipmentRecord",
           "objectTypeApiName": "DeliveryVerifiedRecord",
           "status": "ACTIVE"
@@ -1898,7 +2223,7 @@
         "aliases": [],
         "apiName": "ShipmentRecord",
         "datasources": [],
-        "description": "Logistics record tracking the movement of manufactured goods from production to delivery.",
+        "description": "Logistics shipment tracking record covering dispatch, transit, and arrival.",
         "displayName": "Shipment Record",
         "icon": {
           "color": "#2D72D2",
@@ -1906,8 +2231,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "shipmentId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShipmentRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "carrierCode": {
             "dataType": {
               "type": "string"
@@ -1956,6 +2293,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShipmentRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "estimatedArrival": {
             "dataType": {
               "type": "timestamp"
@@ -1992,24 +2341,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isInTransit": {
+          "isDelivered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsInTransit",
-            "rid": "ri.ShipmentRecord.isInTransit",
+            "displayName": "IsDelivered",
+            "rid": "ri.ShipmentRecord.isDelivered",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shipmentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShipmentId",
-            "rid": "ri.ShipmentRecord.shipmentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShipmentRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShipmentRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackingNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrackingNumber",
+            "rid": "ri.ShipmentRecord.trackingNumber",
             "status": {
               "type": "active"
             },
@@ -2039,13 +2412,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verificationId": {
+          }
+        },
+        "rid": "ri.ShipmentRecord",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yoroSupplyMaterialLogisticsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yoroSupplyMaterialLogisticsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yoro-supply-material-logistics-to-repository-anchor.ProjectBom",
+          "objectTypeApiName": "ProjectBom",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerificationId",
-            "rid": "ri.ShipmentRecord.verificationId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2053,59 +2483,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ShipmentRecord",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "shipmentId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yoroSupplyMaterialLogisticsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yoroSupplyMaterialLogisticsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yoro-supply-material-logistics-to-canonical-parent.ProjectBom",
+          "objectTypeApiName": "ProjectBom",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYoroSupply",
-    "description": "Ontology for the yoro-supply Tier-B actor covering material sourcing, order placement, manufacture tracking, shipment, and delivery verification per BOM.",
-    "displayName": "Yoro Supply Material Sourcing & Logistics Ontology",
+    "description": "Ontology for material sourcing, order placement, manufacture tracking, shipment, and delivery verification across the BOM lifecycle.",
+    "displayName": "Yoro Supply Material Sourcing & Logistics",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yoro-supply-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

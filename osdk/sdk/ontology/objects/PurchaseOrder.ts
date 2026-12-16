@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProjectBom } from './ProjectBom.js';
+import type { MaterialLineItem } from './MaterialLineItem.js';
 import type { ManufactureBatch } from './ManufactureBatch.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +18,34 @@ import type {
 
 export namespace PurchaseOrder {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currencyCode'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConfirmed'
-    | 'orderRef'
+    | 'isSettled'
+    | 'ontologyVerificationState'
+    | 'orderNumber'
     | 'placedAt'
-    | 'supplierCode'
+    | 'repositoryAnchorId'
     | 'totalCost'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fulfilledBoms: ProjectBom.ObjectSet;
-    readonly trackedBatches: $SingleLinkAccessor<ManufactureBatch>;
+    readonly coveredItems: MaterialLineItem.ObjectSet;
+    readonly producingBatch: $SingleLinkAccessor<ManufactureBatch>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +55,21 @@ export namespace PurchaseOrder {
     /**
      *   property status: active
      *
+     *   display name: 'CurrencyCode'
+     */
+    readonly currencyCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -70,15 +85,21 @@ export namespace PurchaseOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'IsSettled'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
+    readonly isSettled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orderRef: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrderNumber'
+     */
+    readonly orderNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +109,9 @@ export namespace PurchaseOrder {
     /**
      *   property status: active
      *
-     *   display name: 'SupplierCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly supplierCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +151,16 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PurchaseOrder';
-  primaryKeyApiName: 'orderRef';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PurchaseOrder.ObjectSet;
     props: PurchaseOrder.Props;
     linksType: PurchaseOrder.Links;
     strictProps: PurchaseOrder.StrictProps;
-    requiredProps: 'orderRef';
+    requiredProps: 'entityId';
     apiName: 'PurchaseOrder';
-    description: 'Order placed with a selected supplier for materials defined in the BOM.';
+    description: 'Order record placed against selected suppliers for material procurement.';
     displayName: 'Purchase Order';
     icon: {
       type: 'blueprint';
@@ -148,25 +169,25 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fulfilledBoms: $ObjectMetadata.Link<ProjectBom, true>;
-      trackedBatches: $ObjectMetadata.Link<ManufactureBatch, false>;
+      coveredItems: $ObjectMetadata.Link<MaterialLineItem, true>;
+      producingBatch: $ObjectMetadata.Link<ManufactureBatch, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'orderRef';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,9 +197,21 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CurrencyCode'
+       */
+      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +227,21 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'IsSettled'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSettled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderRef'
+       *   display name: 'OntologyVerificationState'
        */
-      orderRef: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrderNumber'
+       */
+      orderNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +251,9 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SupplierCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      supplierCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +275,7 @@ export interface PurchaseOrder extends $ObjectTypeDefinition {
     };
     rid: 'ri.PurchaseOrder';
     status: 'ACTIVE';
-    titleProperty: 'orderRef';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const PurchaseOrder = {
   type: 'object',
   apiName: 'PurchaseOrder',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'orderRef',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PurchaseOrder',

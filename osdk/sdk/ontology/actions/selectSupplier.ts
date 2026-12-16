@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace selectSupplier {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,11 +23,23 @@ export namespace selectSupplier {
       nullable: false;
       type: 'timestamp';
     };
+    currencyCode: {
+      displayName: 'CurrencyCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,14 +53,20 @@ export namespace selectSupplier {
       nullable: false;
       type: 'string';
     };
-    isConfirmed: {
-      displayName: 'IsConfirmed';
+    isSettled: {
+      displayName: 'IsSettled';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    orderRef: {
-      displayName: 'OrderRef';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    orderNumber: {
+      displayName: 'OrderNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -56,13 +74,13 @@ export namespace selectSupplier {
     placedAt: {
       displayName: 'PlacedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    supplierCode: {
-      displayName: 'SupplierCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     totalCost: {
@@ -86,26 +104,32 @@ export namespace selectSupplier {
   };
 
   /**
-   * Assigns a supplier to a purchase order based on sourcing criteria and supplier selection logic.
+   * Assigns a supplier to an existing purchase order and updates sourcing status.
    */
   export interface Params {
-    readonly batchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly currencyCode: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSettled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly orderRef: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly placedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly orderNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly supplierCode: ActionParam.PrimitiveType<'string'>;
+    readonly placedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalCost: ActionParam.PrimitiveType<'double'>;
 
@@ -117,7 +141,7 @@ export namespace selectSupplier {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a supplier to a purchase order based on sourcing criteria and supplier selection logic.
+     * Assigns a supplier to an existing purchase order and updates sourcing status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: selectSupplier.Params,
@@ -132,21 +156,24 @@ export namespace selectSupplier {
 }
 
 /**
- * Assigns a supplier to a purchase order based on sourcing criteria and supplier selection logic.
+ * Assigns a supplier to an existing purchase order and updates sourcing status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [batchId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} currencyCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isConfirmed]
- * @param {ActionParam.PrimitiveType<"string">} orderRef
- * @param {ActionParam.PrimitiveType<"timestamp">} placedAt
- * @param {ActionParam.PrimitiveType<"string">} supplierCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSettled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} orderNumber
+ * @param {ActionParam.PrimitiveType<"timestamp">} [placedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} totalCost
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace selectSupplier {
 export interface selectSupplier extends ActionDefinition<selectSupplier.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'selectSupplier';
-    description: 'Assigns a supplier to a purchase order based on sourcing criteria and supplier selection logic.';
+    description: 'Assigns a supplier to an existing purchase order and updates sourcing status.';
     displayName: 'Select Supplier';
     modifiedEntities: {
       PurchaseOrder: {

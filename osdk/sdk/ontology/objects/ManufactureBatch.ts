@@ -18,31 +18,40 @@ import type {
 
 export namespace ManufactureBatch {
   export type PropertyKeys =
-    | 'batchId'
+    | 'batchCode'
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isQualityPassed'
+    | 'ontologyVerificationState'
     | 'progressPercent'
-    | 'shipmentId'
+    | 'repositoryAnchorId'
     | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shippingShipment: $SingleLinkAccessor<ShipmentRecord>;
-    readonly sourceOrders: PurchaseOrder.ObjectSet;
+    readonly carryingShipment: $SingleLinkAccessor<ShipmentRecord>;
+    readonly producingOrders: PurchaseOrder.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'BatchCode'
      */
-    readonly batchId: $PropType['string'];
+    readonly batchCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +73,12 @@ export namespace ManufactureBatch {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,15 +97,21 @@ export namespace ManufactureBatch {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProgressPercent'
      */
     readonly progressPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shipmentId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +151,16 @@ export interface ManufactureBatch extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ManufactureBatch';
-  primaryKeyApiName: 'batchId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ManufactureBatch.ObjectSet;
     props: ManufactureBatch.Props;
     linksType: ManufactureBatch.Links;
     strictProps: ManufactureBatch.StrictProps;
-    requiredProps: 'batchId';
+    requiredProps: 'entityId';
     apiName: 'ManufactureBatch';
-    description: 'Tracking record for a batch of materials through the manufacturing process.';
+    description: 'Production batch tracking record for manufacturing progress against BOM phases.';
     displayName: 'Manufacture Batch';
     icon: {
       type: 'blueprint';
@@ -148,25 +169,31 @@ export interface ManufactureBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shippingShipment: $ObjectMetadata.Link<ShipmentRecord, false>;
-      sourceOrders: $ObjectMetadata.Link<PurchaseOrder, true>;
+      carryingShipment: $ObjectMetadata.Link<ShipmentRecord, false>;
+      producingOrders: $ObjectMetadata.Link<PurchaseOrder, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'BatchCode'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +215,12 @@ export interface ManufactureBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,15 +239,21 @@ export interface ManufactureBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProgressPercent'
        */
       progressPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'RepositoryAnchorId'
        */
-      shipmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +275,7 @@ export interface ManufactureBatch extends $ObjectTypeDefinition {
     };
     rid: 'ri.ManufactureBatch';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const ManufactureBatch = {
   type: 'object',
   apiName: 'ManufactureBatch',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ManufactureBatch',
